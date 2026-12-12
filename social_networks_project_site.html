@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Индивидуальный проект о влиянии социальных сетей на современное общество: возможности, риски и цифровая гигиена.">
+<title>Социальные сети — влияние на общество</title>
+<style>
+:root{--ink:#17243b;--muted:#66738a;--paper:#f7f8fc;--white:#fff;--blue:#5268d8;--violet:#8a6bdc;--mint:#dff4ee;--peach:#fff0e8;--line:#e7eaf2;--shadow:0 18px 50px rgba(34,48,85,.09)}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(247,248,252,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(231,234,242,.85)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:850;letter-spacing:-.04em;font-size:19px;display:flex;align-items:center;gap:10px}
+.brand-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;color:#fff}
+nav{display:flex;gap:23px;font-size:13px;color:var(--muted);font-weight:650}
+nav a:hover{color:var(--blue)}
+.menu{display:none;border:0;background:white;border-radius:10px;padding:9px 12px;color:var(--ink);font-size:20px}
+.hero{padding:82px 0 70px;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;width:470px;height:470px;border-radius:50%;background:radial-gradient(circle,#dfe4ff 0%,rgba(223,228,255,0) 70%);right:-120px;top:-100px;z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);background:#eceeff;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.03;letter-spacing:-.055em;margin:22px 0}
+.gradient{background:linear-gradient(100deg,#5268d8,#9a70d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:620px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:14px;font-weight:750;font-size:14px;transition:.2s}
+.btn.primary{background:var(--ink);color:#fff;box-shadow:0 10px 24px #17243b25}
+.btn.secondary{background:#fff;border:1px solid var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.visual{min-height:360px;position:relative;display:grid;place-items:center}
+.orbit{width:300px;height:300px;border:1px solid #d9def4;border-radius:50%;position:absolute}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #e3e6f4;border-radius:50%;inset:30px}
+.orbit:after{inset:65px}
+.phone{width:190px;height:310px;background:linear-gradient(155deg,#26385e,#121d35);border:7px solid #fff;border-radius:34px;box-shadow:0 28px 65px #24345b35;padding:17px;color:#fff;position:relative;z-index:2;transform:rotate(-7deg)}
+.phone-top{display:flex;justify-content:space-between;font-size:10px;opacity:.7}
+.screen-card{background:#ffffff17;border:1px solid #ffffff20;border-radius:16px;padding:12px;margin-top:15px}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f6bb9b,#9c79dc);display:inline-block;vertical-align:middle;margin-right:7px}
+.fake-line{height:7px;background:#ffffff55;border-radius:8px;margin:9px 0;width:85%}
+.fake-line.short{width:52%}
+.fake-image{height:90px;border-radius:12px;background:linear-gradient(135deg,#f3bda9,#9b8de1,#83c9bf);margin-top:12px}
+.float{position:absolute;background:#fff;box-shadow:var(--shadow);border-radius:16px;padding:13px 16px;font-weight:750;font-size:13px;z-index:3}
+.float.one{top:48px;left:0;transform:rotate(-5deg)}.float.two{right:-5px;bottom:40px;transform:rotate(5deg)}
+.section{padding:82px 0}
+.section.white{background:#fff}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--blue);font-weight:850}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 16px}
+.section-intro{max-width:680px;color:var(--muted);font-size:16px;margin:0 0 34px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:35px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 25px #24345b08}
+.stat strong{display:block;font-size:30px;letter-spacing:-.04em;color:var(--blue)}
+.stat span{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 8px 25px #24345b08}
+.card .icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;margin-bottom:16px;background:#eef0ff}
+.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{padding:30px;border-radius:26px}
+.panel.positive{background:var(--mint)}.panel.negative{background:var(--peach)}
+.panel h3{font-size:24px;margin:0 0 18px}
+.point{display:flex;gap:12px;margin:14px 0;color:#35435a;font-size:14px}
+.point b{display:block;color:var(--ink);margin-bottom:2px}
+.dot{width:28px;height:28px;border-radius:10px;background:#ffffffb8;display:grid;place-items:center;flex:none}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.time{border-top:3px solid #cbd1f5;padding:17px 15px 0}
+.time strong{font-size:22px;color:var(--blue)}
+.time p{font-size:13px;color:var(--muted);margin:7px 0}
+.quote{background:linear-gradient(120deg,#26385e,#4b5fc0);color:#fff;border-radius:26px;padding:36px;margin-top:35px}
+.quote p{font-size:clamp(20px,3vw,29px);line-height:1.35;letter-spacing:-.025em;margin:0;max-width:850px}
+.quote span{display:block;margin-top:15px;color:#cbd4ff;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.security-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}
+.security-number{font-size:110px;line-height:1;font-weight:900;letter-spacing:-.08em;color:#e3e6ff}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px}
+.check b{display:block;margin-bottom:4px}
+.check span{color:var(--muted)}
+.professions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tag{background:#eef0ff;color:#4859b8;padding:9px 13px;border-radius:99px;font-size:13px;font-weight:750}
+.survey{background:#fff;border:1px dashed #b8c0e8;border-radius:22px;padding:26px}
+.survey small{color:var(--muted)}
+.survey-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.survey-row:last-child{border:0}
+.tip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tip{background:#fff;border-radius:18px;padding:19px;border:1px solid var(--line)}
+.tip em{font-style:normal;font-size:22px}
+.tip b{display:block;margin:9px 0 5px}
+.tip p{margin:0;color:var(--muted);font-size:13px}
+footer{background:#17243b;color:#fff;padding:42px 0}
+.footer-grid{display:flex;justify-content:space-between;gap:25px;align-items:end}
+footer p{color:#b8c2d8;font-size:13px;margin:7px 0}
+footer a{color:#d8ddff;font-size:13px}
+.top{display:inline-block;margin-top:10px}
+@media(max-width:850px){nav{display:none}.menu{display:block}.hero-grid,.security-grid{grid-template-columns:1fr}.visual{min-height:330px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(2,1fr)}.tip-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.hero{padding:55px 0 35px}.section{padding:60px 0}.hero-grid{gap:15px}.lead{font-size:16px}.visual{transform:scale(.88);margin:-10px 0}.stats,.cards,.split,.timeline,.checklist,.tip-grid{grid-template-columns:1fr}.footer-grid{display:block}.stat{padding:18px}.panel{padding:23px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top"><span class="brand-mark">↗</span> DIGITAL BALANCE</a>
+  <nav aria-label="Основная навигация">
+   <a href="#about">О проекте</a><a href="#impact">Влияние</a><a href="#teens">Подростки</a><a href="#safety">Безопасность</a><a href="#tips">Рекомендации</a>
+  </nav>
+  <button class="menu" aria-label="Открыть меню" onclick="document.getElementById('mobile-nav').hidden=!document.getElementById('mobile-nav').hidden">☰</button>
+ </div>
+ <div id="mobile-nav" hidden class="wrap" style="padding:0 0 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px">
+  <a href="#about">О проекте</a><a href="#impact">Влияние</a><a href="#teens">Подростки</a><a href="#safety">Безопасность</a><a href="#tips">Рекомендации</a>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="eyebrow">Индивидуальный проект · 2026</span>
+   <h1>Социальные сети:<br><span class="gradient">связь или зависимость?</span></h1>
+   <p class="lead">Как цифровая среда меняет общение, обучение и общество — и где проходит граница между пользой и риском.</p>
+   <div class="actions"><a class="btn primary" href="#about">Изучить проект <span style="margin-left:10px">↘</span></a><a class="btn secondary" href="#tips">Правила цифровой гигиены</a></div>
+  </div>
+  <div class="visual" aria-label="Иллюстрация смартфона и социальной ленты">
+   <div class="orbit"></div><div class="float one">✦ Общение</div><div class="float two">♡ Возможности</div>
+   <div class="phone"><div class="phone-top"><span>9:41</span><span>●●●</span></div><div class="screen-card"><span class="avatar"></span><b style="font-size:12px">your_daily_feed</b><div class="fake-line"></div><div class="fake-line short"></div><div class="fake-image"></div><div style="font-size:18px;margin-top:10px">♡　⌁　➤</div></div><div class="screen-card"><div class="fake-line"></div><div class="fake-line short"></div></div></div>
+  </div>
+ </div>
+</section>
+<section class="section white" id="about">
+ <div class="wrap">
+  <div class="kicker">01 / О проекте</div><h2>Цифровая среда стала<br>частью повседневной жизни</h2>
+  <p class="section-intro">Социальные сети давно перестали быть только способом переписки. Сегодня это пространство, где люди получают новости, учатся, работают, создают контент и строят отношения.</p>
+  <div class="stats">
+   <div class="stat"><strong>5+ млрд</strong><span>пользователей соцсетей в мире</span></div>
+   <div class="stat"><strong>≈ 63%</strong><span>населения планеты</span></div>
+   <div class="stat"><strong>2 ч 20 мин</strong><span>среднее время в день</span></div>
+   <div class="stat"><strong>90%+</strong><span>пользователей заходят со смартфона</span></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:12px">Показатели приведены в соответствии с материалами индивидуального проекта и отражают оценки середины 2020-х годов.</p>
+ </div>
+</section>
+<section class="section" id="history">
+ <div class="wrap">
+  <div class="kicker">02 / Эволюция</div><h2>От личных страниц<br>к глобальным платформам</h2>
+  <p class="section-intro">Развитие социальных сетей прошло путь от простых онлайн-профилей до алгоритмических лент, коротких видео и сообществ по интересам.</p>
+  <div class="timeline">
+   <div class="time"><strong>1990-е</strong><p>Первые домашние страницы и профильные сервисы: GeoCities, SixDegrees.</p></div>
+   <div class="time"><strong>2000-е</strong><p>Распространение Facebook, «ВКонтакте», YouTube и профессиональных сетей.</p></div>
+   <div class="time"><strong>2010-е</strong><p>Эпоха визуального контента, фотографий, блогинга и мобильных приложений.</p></div>
+   <div class="time"><strong>2020-е</strong><p>Короткие видео, каналы, рекомендации и алгоритмические ленты.</p></div>
+  </div>
+ </div>
+</section>
+<section class="section white" id="impact">
+ <div class="wrap">
+  <div class="kicker">03 / Двойственное влияние</div><h2>Один инструмент —<br>разные последствия</h2>
+  <p class="section-intro">Социальные сети нельзя назвать исключительно полезными или вредными. Их влияние зависит от целей, привычек и осознанности пользователя.</p>
+  <div class="split">
+   <div class="panel positive">
+    <h3>＋ Возможности</h3>
+    <div class="point"><span class="dot">♡</span><div><b>Общение и поддержка</b>Связь с близкими, поиск единомышленников и помощь людям.</div></div>
+    <div class="point"><span class="dot">✧</span><div><b>Образование</b>Лекции, разборы задач, учебные сообщества и обмен знаниями.</div></div>
+    <div class="point"><span class="dot">✎</span><div><b>Творчество</b>Публикация работ и возможность найти свою аудиторию.</div></div>
+    <div class="point"><span class="dot">↗</span><div><b>Бизнес и карьера</b>Продвижение проектов, новые профессии и удалённая работа.</div></div>
+   </div>
+   <div class="panel negative">
+    <h3>− Риски</h3>
+    <div class="point"><span class="dot">◷</span><div><b>Потеря времени</b>Бесконечная лента и уведомления мешают концентрации.</div></div>
+    <div class="point"><span class="dot">◌</span><div><b>Сравнение с другими</b>Идеализированные публикации могут влиять на самооценку.</div></div>
+    <div class="point"><span class="dot">!</span><div><b>Фейки и травля</b>Недостоверная информация и кибербуллинг создают реальные проблемы.</div></div>
+    <div class="point"><span class="dot">⌁</span><div><b>Приватность</b>Личные данные и цифровой след требуют внимательного отношения.</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section" id="teens">
+ <div class="wrap">
+  <div class="kicker">04 / Молодёжь и общество</div><h2>Почему подростки особенно<br>чувствительны к влиянию сети?</h2>
+  <p class="section-intro">В подростковом возрасте формируются самооценка, идентичность и социальные навыки. Поэтому цифровая среда становится не просто развлечением, а важной частью социализации.</p>
+  <div class="cards">
+   <article class="card"><div class="icon">♡</div><h3>Внешняя оценка</h3><p>Количество лайков и комментариев может восприниматься как показатель принятия сверстниками.</p></article>
+   <article class="card"><div class="icon">⌁</div><h3>Страх упустить важное</h3><p>Желание постоянно проверять сообщения и ленту мешает переключаться на другие дела.</p></article>
+   <article class="card"><div class="icon">☾</div><h3>Сон и внимание</h3><p>Долгое использование телефона перед сном может ухудшать засыпание и отражаться на учёбе.</p></article>
+  </div>
+  <div class="quote"><p>Важен не только объём времени в сети, но и то, как именно человек её использует: пассивно просматривает ленту или общается, учится и создаёт.</p><span>Главная мысль исследования</span></div>
+ </div>
+</section>
+<section class="section white" id="safety">
+ <div class="wrap security-grid">
+  <div><div class="kicker">05 / Информационная безопасность</div><h2>Личные данные —<br>это ответственность</h2><p class="section-intro">Профиль, фотографии, геолокация и история активности могут раскрывать больше информации, чем кажется на первый взгляд.</p><div class="security-number">01—06</div><small style="color:var(--muted)">Основные правила защиты аккаунта и личной информации</small></div>
+  <div class="checklist">
+   <div class="check"><b>01. Уникальный пароль</b><span>Используйте длинные пароли и не повторяйте их на разных сайтах.</span></div>
+   <div class="check"><b>02. Два этапа защиты</b><span>Включите двухфакторную аутентификацию.</span></div>
+   <div class="check"><b>03. Приватный профиль</b><span>Проверьте, кто видит публикации и личные сведения.</span></div>
+   <div class="check"><b>04. Осторожно со ссылками</b><span>Не открывайте подозрительные ссылки и проверяйте просьбы о деньгах.</span></div>
+   <div class="check"><b>05. Проверка информации</b><span>Сверяйте новости с несколькими независимыми источниками.</span></div>
+   <div class="check"><b>06. Цифровой след</b><span>Не публикуйте то, что не хотели бы оставить в открытом доступе надолго.</span></div>
+  </div>
+ </div>
+</section>
+<section class="section" id="economy">
+ <div class="wrap">
+  <div class="kicker">06 / Экономика и профессии</div><h2>Социальные сети —<br>часть современной экономики</h2>
+  <p class="section-intro">Платформы стали площадкой для продвижения бизнеса, рекламы, обучения и самостоятельной работы. Вместе с ними появились новые направления занятости.</p>
+  <div class="professions"><span class="tag">SMM-специалист</span><span class="tag">Контент-мейкер</span><span class="tag">Таргетолог</span><span class="tag">Копирайтер</span><span class="tag">Видеомонтажёр</span><span class="tag">Комьюнити-менеджер</span><span class="tag">Веб-аналитик</span></div>
+ </div>
+</section>
+<section class="section white" id="research">
+ <div class="wrap">
+  <div class="kicker">07 / Практическая часть</div><h2>Исследование мнения школьников</h2>
+  <p class="section-intro">В проекте предусмотрено анонимное анкетирование из восьми вопросов: о времени в социальных сетях, целях использования, самочувствии, фейках и кибербуллинге.</p>
+  <div class="survey">
+   <b>Что изучает анкета</b>
+   <div class="survey-row"><span>Использование социальных сетей и популярные платформы</span><b>01–02</b></div>
+   <div class="survey-row"><span>Время и основные цели использования</span><b>03–04</b></div>
+   <div class="survey-row"><span>Самочувствие после просмотра ленты</span><b>05</b></div>
+   <div class="survey-row"><span>Столкновение с фейками и кибербуллингом</span><b>06–07</b></div>
+   <div class="survey-row"><span>Ощущение потери контроля над временем</span><b>08</b></div>
+   <small style="display:block;margin-top:16px">Примечание: в предоставленном тексте проекта поля с количеством участников, сроками и фактическими результатами опроса не заполнены. Поэтому сайт не приводит вымышленные проценты или диаграммы. Их можно добавить после проведения анкетирования.</small>
+  </div>
+ </div>
+</section>
+<section class="section" id="tips">
+ <div class="wrap">
+  <div class="kicker">08 / Практические рекомендации</div><h2>Цифровая гигиена<br>в повседневной жизни</h2>
+  <p class="section-intro">Небольшие привычки помогают использовать социальные сети как полезный инструмент, а не позволять им управлять всем свободным временем.</p>
+  <div class="tip-grid">
+   <div class="tip"><em>⏱</em><b>Следите за временем</b><p>Установите комфортный лимит экранного времени.</p></div>
+   <div class="tip"><em>🔕</em><b>Уберите лишнее</b><p>Отключите уведомления, которые постоянно отвлекают.</p></div>
+   <div class="tip"><em>🔎</em><b>Проверяйте факты</b><p>Не пересылайте новости, пока не убедитесь в их достоверности.</p></div>
+   <div class="tip"><em>🔐</em><b>Защитите профиль</b><p>Настройте приватность и двухфакторную защиту.</p></div>
+   <div class="tip"><em>🌙</em><b>Берегите сон</b><p>Старайтесь не листать ленту перед сном.</p></div>
+   <div class="tip"><em>🧩</em><b>Выбирайте контент</b><p>Подписывайтесь на полезные и интересные источники.</p></div>
+   <div class="tip"><em>🤝</em><b>Не молчите о травле</b><p>Сохраняйте доказательства и обращайтесь за помощью к взрослым.</p></div>
+   <div class="tip"><em>🌿</em><b>Делайте паузы</b><p>Оставляйте время для прогулок, хобби и живого общения.</p></div>
+  </div>
+ </div>
+</section>
+<section class="section white">
+ <div class="wrap">
+  <div class="kicker">09 / Итоги</div><h2>Осознанность — главный навык<br>цифрового общества</h2>
+  <p class="section-intro">Социальные сети расширяют возможности общения, образования, творчества и бизнеса, но одновременно создают риски зависимости, дезинформации, травли и потери приватности.</p>
+  <div class="quote"><p>Социальные сети — не «зло» и не «чудо», а инструмент. Пользу от него определяет то, насколько осознанно человек им пользуется.</p><span>Вывод индивидуального проекта</span></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap footer-grid">
+  <div><div class="brand" style="color:#fff"><span class="brand-mark">↗</span> DIGITAL BALANCE</div><p>Индивидуальный проект<br>«Влияние социальных сетей на современное общество»</p></div>
+  <div><p><b style="color:#fff">Автор проекта</b><br>Ученица 11В класса<br>Тайара Полина Моххамадовна</p><p>Руководитель: Трифонов Роман Александрович</p><a class="top" href="#top">Вернуться наверх ↑</a></div>
+ </div>
+</footer>
+</body>
+</html>
